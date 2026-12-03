@@ -236,11 +236,14 @@ namespace eSports
             if (openFileDialog.ShowDialog() != DialogResult.OK)
                 return;
 
-            if (ConfirmReplace() == false)
-                return;
-
             try
             {
+                if (JsonService.IsResultsFile(openFileDialog.FileName) == false)
+                {
+                    if (ConfirmReplace() == false)
+                        return;
+                }
+
                 m_service.ImportJson(openFileDialog.FileName);
 
                 RefreshAll();

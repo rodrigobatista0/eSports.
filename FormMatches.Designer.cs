@@ -184,6 +184,7 @@
             // 
             // dgvMatches
             // 
+            this.dgvMatches.AllowUserToAddRows = false;
             this.dgvMatches.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvMatches.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colId,
@@ -193,9 +194,12 @@
             this.colTeamB,
             this.colWinner});
             this.dgvMatches.Location = new System.Drawing.Point(12, 44);
+            this.dgvMatches.MultiSelect = false;
             this.dgvMatches.Name = "dgvMatches";
+            this.dgvMatches.ReadOnly = true;
             this.dgvMatches.RowHeadersWidth = 51;
             this.dgvMatches.RowTemplate.Height = 24;
+            this.dgvMatches.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvMatches.Size = new System.Drawing.Size(860, 190);
             this.dgvMatches.TabIndex = 12;
             this.dgvMatches.SelectionChanged += new System.EventHandler(this.dgvMatches_SelectionChanged);
@@ -309,11 +313,6 @@
             // nudMatchId
             // 
             this.nudMatchId.Location = new System.Drawing.Point(80, 26);
-            this.nudMatchId.Maximum = new decimal(new int[] {
-            9999,
-            0,
-            0,
-            0});
             this.nudMatchId.Minimum = new decimal(new int[] {
             1,
             0,

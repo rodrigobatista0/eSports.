@@ -89,6 +89,7 @@
             this.dgvTournaments.Location = new System.Drawing.Point(16, 46);
             this.dgvTournaments.MultiSelect = false;
             this.dgvTournaments.Name = "dgvTournaments";
+            this.dgvTournaments.ReadOnly = true;
             this.dgvTournaments.RowHeadersVisible = false;
             this.dgvTournaments.RowHeadersWidth = 51;
             this.dgvTournaments.RowTemplate.Height = 24;
@@ -228,10 +229,10 @@
             this.cmbGame.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbGame.FormattingEnabled = true;
             this.cmbGame.Items.AddRange(new object[] {
-            "Counter-Strike 2,",
-            "Valorant, ",
-            "League of Legends, ",
-            "Dota 2, ",
+            "Counter-Strike 2",
+            "Valorant",
+            "League of Legends",
+            "Dota 2",
             "Rocket League"});
             this.cmbGame.Location = new System.Drawing.Point(79, 125);
             this.cmbGame.Name = "cmbGame";

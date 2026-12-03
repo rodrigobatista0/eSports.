@@ -108,7 +108,7 @@
             this.menuMain.Location = new System.Drawing.Point(0, 0);
             this.menuMain.Name = "menuMain";
             this.menuMain.Padding = new System.Windows.Forms.Padding(5, 2, 0, 2);
-            this.menuMain.Size = new System.Drawing.Size(867, 28);
+            this.menuMain.Size = new System.Drawing.Size(867, 30);
             this.menuMain.TabIndex = 0;
             this.menuMain.Text = "menuStrip1";
             // 
@@ -126,7 +126,7 @@
             this.toolStripSeparator3,
             this.mnuExit});
             this.mnuFile.Name = "mnuFile";
-            this.mnuFile.Size = new System.Drawing.Size(75, 24);
+            this.mnuFile.Size = new System.Drawing.Size(75, 26);
             this.mnuFile.Text = "Ficheiro";
             // 
             // mnuImportXml
@@ -201,7 +201,7 @@
             this.mnuMatches,
             this.mnuStatistics});
             this.mnuManage.Name = "mnuManage";
-            this.mnuManage.Size = new System.Drawing.Size(69, 24);
+            this.mnuManage.Size = new System.Drawing.Size(69, 26);
             this.mnuManage.Text = "Gestão";
             // 
             // mnuTeams
@@ -239,7 +239,7 @@
             this.toolStripSeparator4,
             this.mnuAbout});
             this.ajudaToolStripMenuItem.Name = "ajudaToolStripMenuItem";
-            this.ajudaToolStripMenuItem.Size = new System.Drawing.Size(62, 24);
+            this.ajudaToolStripMenuItem.Size = new System.Drawing.Size(62, 26);
             this.ajudaToolStripMenuItem.Text = "Ajuda";
             // 
             // mnuLogs
@@ -369,11 +369,6 @@
             // 
             this.nudChampionshipId.Location = new System.Drawing.Point(40, 196);
             this.nudChampionshipId.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.nudChampionshipId.Maximum = new decimal(new int[] {
-            9999,
-            0,
-            0,
-            0});
             this.nudChampionshipId.Minimum = new decimal(new int[] {
             1,
             0,
@@ -399,6 +394,7 @@
             // 
             // dgvChampionships
             // 
+            this.dgvChampionships.AllowUserToAddRows = false;
             this.dgvChampionships.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvChampionships.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colId,
@@ -408,10 +404,12 @@
             this.colTeams});
             this.dgvChampionships.Location = new System.Drawing.Point(12, 22);
             this.dgvChampionships.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.dgvChampionships.MultiSelect = false;
             this.dgvChampionships.Name = "dgvChampionships";
             this.dgvChampionships.ReadOnly = true;
             this.dgvChampionships.RowHeadersWidth = 51;
             this.dgvChampionships.RowTemplate.Height = 24;
+            this.dgvChampionships.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvChampionships.Size = new System.Drawing.Size(616, 160);
             this.dgvChampionships.TabIndex = 0;
             this.dgvChampionships.SelectionChanged += new System.EventHandler(this.dgvChampionships_SelectionChanged);

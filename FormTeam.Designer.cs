@@ -46,6 +46,10 @@
             this.lblName = new System.Windows.Forms.Label();
             this.lblId = new System.Windows.Forms.Label();
             this.dgvTeams = new System.Windows.Forms.DataGridView();
+            this.colId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCountry = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPlayers = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tbpPlayers = new System.Windows.Forms.TabPage();
             this.txtSearchNick = new System.Windows.Forms.TextBox();
             this.lblSearchNick = new System.Windows.Forms.Label();
@@ -69,10 +73,6 @@
             this.lblNamePlayer = new System.Windows.Forms.Label();
             this.lblIdPlayers = new System.Windows.Forms.Label();
             this.dgvPlayers = new System.Windows.Forms.DataGridView();
-            this.colId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCountry = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colPlayers = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colIdP = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colNameP = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colNickname = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -200,11 +200,6 @@
             // 
             this.nudID.Location = new System.Drawing.Point(65, 49);
             this.nudID.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.nudID.Maximum = new decimal(new int[] {
-            9999,
-            0,
-            0,
-            0});
             this.nudID.Minimum = new decimal(new int[] {
             1,
             0,
@@ -292,6 +287,7 @@
             // 
             // dgvTeams
             // 
+            this.dgvTeams.AllowUserToAddRows = false;
             this.dgvTeams.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvTeams.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colId,
@@ -300,13 +296,47 @@
             this.colPlayers});
             this.dgvTeams.Location = new System.Drawing.Point(6, 4);
             this.dgvTeams.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.dgvTeams.MultiSelect = false;
             this.dgvTeams.Name = "dgvTeams";
             this.dgvTeams.ReadOnly = true;
             this.dgvTeams.RowHeadersWidth = 51;
             this.dgvTeams.RowTemplate.Height = 24;
+            this.dgvTeams.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvTeams.Size = new System.Drawing.Size(574, 370);
             this.dgvTeams.TabIndex = 5;
             this.dgvTeams.SelectionChanged += new System.EventHandler(this.dgvTeams_SelectionChanged);
+            // 
+            // colId
+            // 
+            this.colId.HeaderText = "Id";
+            this.colId.MinimumWidth = 6;
+            this.colId.Name = "colId";
+            this.colId.ReadOnly = true;
+            this.colId.Width = 125;
+            // 
+            // colName
+            // 
+            this.colName.HeaderText = "Nome";
+            this.colName.MinimumWidth = 6;
+            this.colName.Name = "colName";
+            this.colName.ReadOnly = true;
+            this.colName.Width = 125;
+            // 
+            // colCountry
+            // 
+            this.colCountry.HeaderText = "País";
+            this.colCountry.MinimumWidth = 6;
+            this.colCountry.Name = "colCountry";
+            this.colCountry.ReadOnly = true;
+            this.colCountry.Width = 125;
+            // 
+            // colPlayers
+            // 
+            this.colPlayers.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colPlayers.HeaderText = "Nº Jogadores";
+            this.colPlayers.MinimumWidth = 6;
+            this.colPlayers.Name = "colPlayers";
+            this.colPlayers.ReadOnly = true;
             // 
             // tbpPlayers
             // 
@@ -562,38 +592,6 @@
             this.dgvPlayers.Size = new System.Drawing.Size(574, 325);
             this.dgvPlayers.TabIndex = 0;
             this.dgvPlayers.SelectionChanged += new System.EventHandler(this.dgvPlayers_SelectionChanged);
-            // 
-            // colId
-            // 
-            this.colId.HeaderText = "Id";
-            this.colId.MinimumWidth = 6;
-            this.colId.Name = "colId";
-            this.colId.ReadOnly = true;
-            this.colId.Width = 125;
-            // 
-            // colName
-            // 
-            this.colName.HeaderText = "Nome";
-            this.colName.MinimumWidth = 6;
-            this.colName.Name = "colName";
-            this.colName.ReadOnly = true;
-            this.colName.Width = 125;
-            // 
-            // colCountry
-            // 
-            this.colCountry.HeaderText = "País";
-            this.colCountry.MinimumWidth = 6;
-            this.colCountry.Name = "colCountry";
-            this.colCountry.ReadOnly = true;
-            this.colCountry.Width = 125;
-            // 
-            // colPlayers
-            // 
-            this.colPlayers.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.colPlayers.HeaderText = "Nº Jogadores";
-            this.colPlayers.MinimumWidth = 6;
-            this.colPlayers.Name = "colPlayers";
-            this.colPlayers.ReadOnly = true;
             // 
             // colIdP
             // 

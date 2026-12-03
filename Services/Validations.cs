@@ -84,7 +84,7 @@ namespace eSports.Services
 
         private static void CheckTournament(Torneio tournament, string place, Campeonato championship)
         {
-            CheckInside(place, () => { CheckId(tournament.Id); CheckText(tournament.Nome, "Nome"); });
+            CheckInside(place, () => { CheckId(tournament.Id); CheckText(tournament.Nome, "Nome"); CheckText(tournament.Jogo, "Jogo"); });
             CheckList(tournament.Equipas, place + ": Equipas");
             CheckList(tournament.Partidas, place + ": Partidas");
 

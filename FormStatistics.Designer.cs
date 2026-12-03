@@ -35,12 +35,6 @@
             this.tpStandings = new System.Windows.Forms.TabPage();
             this.lblStandingsHint = new System.Windows.Forms.Label();
             this.dgvStandings = new System.Windows.Forms.DataGridView();
-            this.colPosition = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTeam = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colPlayed = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colWins = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colLosses = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAverage = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tpTop3 = new System.Windows.Forms.TabPage();
             this.dgvTop3 = new System.Windows.Forms.DataGridView();
             this.colPosSt = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -65,6 +59,14 @@
             this.btnSearch = new System.Windows.Forms.Button();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.lblSearch = new System.Windows.Forms.Label();
+            this.colPosition = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTeam = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPlayed = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colWins = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDraws = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colLosses = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPoints = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAverage = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tabMain.SuspendLayout();
             this.tpStandings.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStandings)).BeginInit();
@@ -132,9 +134,9 @@
             this.lblStandingsHint.ForeColor = System.Drawing.Color.DimGray;
             this.lblStandingsHint.Location = new System.Drawing.Point(6, 267);
             this.lblStandingsHint.Name = "lblStandingsHint";
-            this.lblStandingsHint.Size = new System.Drawing.Size(214, 20);
+            this.lblStandingsHint.Size = new System.Drawing.Size(298, 20);
             this.lblStandingsHint.TabIndex = 4;
-            this.lblStandingsHint.Text = "Vitória = 3 pontos, derrota = 0.";
+            this.lblStandingsHint.Text = "Vitória = 3 pontos, empate = 1, derrota = 0.";
             // 
             // dgvStandings
             // 
@@ -146,7 +148,9 @@
             this.colTeam,
             this.colPlayed,
             this.colWins,
+            this.colDraws,
             this.colLosses,
+            this.colPoints,
             this.colAverage});
             this.dgvStandings.Location = new System.Drawing.Point(6, 6);
             this.dgvStandings.MultiSelect = false;
@@ -158,54 +162,6 @@
             this.dgvStandings.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvStandings.Size = new System.Drawing.Size(794, 258);
             this.dgvStandings.TabIndex = 0;
-            // 
-            // colPosition
-            // 
-            this.colPosition.HeaderText = "Pos.";
-            this.colPosition.MinimumWidth = 6;
-            this.colPosition.Name = "colPosition";
-            this.colPosition.ReadOnly = true;
-            this.colPosition.Width = 50;
-            // 
-            // colTeam
-            // 
-            this.colTeam.HeaderText = "Equipa";
-            this.colTeam.MinimumWidth = 6;
-            this.colTeam.Name = "colTeam";
-            this.colTeam.ReadOnly = true;
-            this.colTeam.Width = 200;
-            // 
-            // colPlayed
-            // 
-            this.colPlayed.HeaderText = "Jogos";
-            this.colPlayed.MinimumWidth = 6;
-            this.colPlayed.Name = "colPlayed";
-            this.colPlayed.ReadOnly = true;
-            this.colPlayed.Width = 70;
-            // 
-            // colWins
-            // 
-            this.colWins.HeaderText = "Vitórias";
-            this.colWins.MinimumWidth = 6;
-            this.colWins.Name = "colWins";
-            this.colWins.ReadOnly = true;
-            this.colWins.Width = 80;
-            // 
-            // colLosses
-            // 
-            this.colLosses.HeaderText = "Derrotas";
-            this.colLosses.MinimumWidth = 6;
-            this.colLosses.Name = "colLosses";
-            this.colLosses.ReadOnly = true;
-            this.colLosses.Width = 80;
-            // 
-            // colAverage
-            // 
-            this.colAverage.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.colAverage.HeaderText = "Média rondas";
-            this.colAverage.MinimumWidth = 6;
-            this.colAverage.Name = "colAverage";
-            this.colAverage.ReadOnly = true;
             // 
             // tpTop3
             // 
@@ -457,6 +413,70 @@
             this.lblSearch.TabIndex = 4;
             this.lblSearch.Text = "Nickname";
             // 
+            // colPosition
+            // 
+            this.colPosition.HeaderText = "Pos.";
+            this.colPosition.MinimumWidth = 6;
+            this.colPosition.Name = "colPosition";
+            this.colPosition.ReadOnly = true;
+            this.colPosition.Width = 50;
+            // 
+            // colTeam
+            // 
+            this.colTeam.HeaderText = "Equipa";
+            this.colTeam.MinimumWidth = 6;
+            this.colTeam.Name = "colTeam";
+            this.colTeam.ReadOnly = true;
+            this.colTeam.Width = 200;
+            // 
+            // colPlayed
+            // 
+            this.colPlayed.HeaderText = "Jogos";
+            this.colPlayed.MinimumWidth = 6;
+            this.colPlayed.Name = "colPlayed";
+            this.colPlayed.ReadOnly = true;
+            this.colPlayed.Width = 70;
+            // 
+            // colWins
+            // 
+            this.colWins.HeaderText = "Vitórias";
+            this.colWins.MinimumWidth = 6;
+            this.colWins.Name = "colWins";
+            this.colWins.ReadOnly = true;
+            this.colWins.Width = 80;
+            // 
+            // colDraws
+            // 
+            this.colDraws.HeaderText = "Empates";
+            this.colDraws.MinimumWidth = 6;
+            this.colDraws.Name = "colDraws";
+            this.colDraws.ReadOnly = true;
+            this.colDraws.Width = 80;
+            // 
+            // colLosses
+            // 
+            this.colLosses.HeaderText = "Derrotas";
+            this.colLosses.MinimumWidth = 6;
+            this.colLosses.Name = "colLosses";
+            this.colLosses.ReadOnly = true;
+            this.colLosses.Width = 80;
+            // 
+            // colPoints
+            // 
+            this.colPoints.HeaderText = "Pontos";
+            this.colPoints.MinimumWidth = 6;
+            this.colPoints.Name = "colPoints";
+            this.colPoints.ReadOnly = true;
+            this.colPoints.Width = 70;
+            // 
+            // colAverage
+            // 
+            this.colAverage.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colAverage.HeaderText = "Média rondas";
+            this.colAverage.MinimumWidth = 6;
+            this.colAverage.Name = "colAverage";
+            this.colAverage.ReadOnly = true;
+            // 
             // FormStatistics
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -511,12 +531,6 @@
         private System.Windows.Forms.Button btnSearch;
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.Label lblSearch;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colPosition;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colTeam;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colPlayed;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colWins;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colLosses;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colAverage;
         private System.Windows.Forms.DataGridView dgvTop3;
         private System.Windows.Forms.DataGridViewTextBoxColumn colPosSt;
         private System.Windows.Forms.DataGridViewTextBoxColumn colNickname;
@@ -530,5 +544,13 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colTeamSt;
         private System.Windows.Forms.DataGridViewTextBoxColumn colTournamentS;
         private System.Windows.Forms.DataGridViewTextBoxColumn colAverageS;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPosition;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colTeam;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPlayed;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colWins;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colDraws;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colLosses;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPoints;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colAverage;
     }
 }

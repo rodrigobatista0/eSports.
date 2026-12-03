@@ -62,7 +62,6 @@ namespace eSports
 
         #region Métodos auxiliares
 
-        // O Designer so tem 6 colunas na classificacao, falta a dos Pontos (fica antes da Media)
         private void AddPointsColumn()
         {
             if (dgvStandings.Columns["colPoints"] != null)
@@ -120,7 +119,7 @@ namespace eSports
             foreach (StandingRow row in StatisticsService.GetStandings(SelectedTournaments()))
             {
                 dgvStandings.Rows.Add(row.Position, row.Team, row.Played, row.Wins,
-                    row.Losses, row.Points, row.Average.ToString("0.00"));
+                    row.Draws, row.Losses, row.Points, row.Average.ToString("0.00"));
             }
         }
 

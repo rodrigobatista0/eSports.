@@ -43,28 +43,28 @@
             this.colAverage = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tpTop3 = new System.Windows.Forms.TabPage();
             this.dgvTop3 = new System.Windows.Forms.DataGridView();
-            this.lblPlayersCount = new System.Windows.Forms.Label();
-            this.lblPlayersCountText = new System.Windows.Forms.Label();
-            this.lblOverallAverage = new System.Windows.Forms.Label();
-            this.lblOverallAverageText = new System.Windows.Forms.Label();
-            this.tpSearch = new System.Windows.Forms.TabPage();
-            this.dgvSearchResults = new System.Windows.Forms.DataGridView();
-            this.lblResultsCount = new System.Windows.Forms.Label();
-            this.btnSearch = new System.Windows.Forms.Button();
-            this.txtSearch = new System.Windows.Forms.TextBox();
-            this.lblSearch = new System.Windows.Forms.Label();
             this.colPosSt = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colNickname = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTeam1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAverage1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTotalSt = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblPlayersCount = new System.Windows.Forms.Label();
+            this.lblPlayersCountText = new System.Windows.Forms.Label();
+            this.lblOverallAverage = new System.Windows.Forms.Label();
+            this.lblOverallAverageText = new System.Windows.Forms.Label();
+            this.tpSearch = new System.Windows.Forms.TabPage();
+            this.dgvSearchResults = new System.Windows.Forms.DataGridView();
             this.colNicknameS = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NicknameS = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAgeS = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTeamSt = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTournamentS = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colAverageS = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblResultsCount = new System.Windows.Forms.Label();
+            this.btnSearch = new System.Windows.Forms.Button();
+            this.txtSearch = new System.Windows.Forms.TextBox();
+            this.lblSearch = new System.Windows.Forms.Label();
             this.tabMain.SuspendLayout();
             this.tpStandings.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStandings)).BeginInit();
@@ -245,6 +245,54 @@
             this.dgvTop3.Size = new System.Drawing.Size(794, 258);
             this.dgvTop3.TabIndex = 10;
             // 
+            // colPosSt
+            // 
+            this.colPosSt.HeaderText = "Posição";
+            this.colPosSt.MinimumWidth = 6;
+            this.colPosSt.Name = "colPosSt";
+            this.colPosSt.ReadOnly = true;
+            this.colPosSt.Width = 125;
+            // 
+            // colNickname
+            // 
+            this.colNickname.HeaderText = "Nickname";
+            this.colNickname.MinimumWidth = 6;
+            this.colNickname.Name = "colNickname";
+            this.colNickname.ReadOnly = true;
+            this.colNickname.Width = 125;
+            // 
+            // colName
+            // 
+            this.colName.HeaderText = "Nome";
+            this.colName.MinimumWidth = 6;
+            this.colName.Name = "colName";
+            this.colName.ReadOnly = true;
+            this.colName.Width = 140;
+            // 
+            // colTeam1
+            // 
+            this.colTeam1.HeaderText = "Equipa";
+            this.colTeam1.MinimumWidth = 6;
+            this.colTeam1.Name = "colTeam1";
+            this.colTeam1.ReadOnly = true;
+            this.colTeam1.Width = 110;
+            // 
+            // colAverage1
+            // 
+            this.colAverage1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colAverage1.HeaderText = "Média";
+            this.colAverage1.MinimumWidth = 6;
+            this.colAverage1.Name = "colAverage1";
+            this.colAverage1.ReadOnly = true;
+            // 
+            // colTotalSt
+            // 
+            this.colTotalSt.HeaderText = "Total";
+            this.colTotalSt.MinimumWidth = 6;
+            this.colTotalSt.Name = "colTotalSt";
+            this.colTotalSt.ReadOnly = true;
+            this.colTotalSt.Width = 130;
+            // 
             // lblPlayersCount
             // 
             this.lblPlayersCount.AutoSize = true;
@@ -325,90 +373,6 @@
             this.dgvSearchResults.Size = new System.Drawing.Size(794, 248);
             this.dgvSearchResults.TabIndex = 7;
             // 
-            // lblResultsCount
-            // 
-            this.lblResultsCount.AutoSize = true;
-            this.lblResultsCount.ForeColor = System.Drawing.Color.DimGray;
-            this.lblResultsCount.Location = new System.Drawing.Point(394, 12);
-            this.lblResultsCount.Name = "lblResultsCount";
-            this.lblResultsCount.Size = new System.Drawing.Size(89, 20);
-            this.lblResultsCount.TabIndex = 6;
-            this.lblResultsCount.Text = "0 resultados";
-            // 
-            // btnSearch
-            // 
-            this.btnSearch.Location = new System.Drawing.Point(293, 9);
-            this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(95, 27);
-            this.btnSearch.TabIndex = 4;
-            this.btnSearch.Text = "Pesquisar";
-            this.btnSearch.UseVisualStyleBackColor = true;
-            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
-            // 
-            // txtSearch
-            // 
-            this.txtSearch.Location = new System.Drawing.Point(87, 9);
-            this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(200, 27);
-            this.txtSearch.TabIndex = 5;
-            // 
-            // lblSearch
-            // 
-            this.lblSearch.AutoSize = true;
-            this.lblSearch.Location = new System.Drawing.Point(6, 12);
-            this.lblSearch.Name = "lblSearch";
-            this.lblSearch.Size = new System.Drawing.Size(75, 20);
-            this.lblSearch.TabIndex = 4;
-            this.lblSearch.Text = "Nickname";
-            // 
-            // colPosSt
-            // 
-            this.colPosSt.HeaderText = "Posição";
-            this.colPosSt.MinimumWidth = 6;
-            this.colPosSt.Name = "colPosSt";
-            this.colPosSt.ReadOnly = true;
-            this.colPosSt.Width = 125;
-            // 
-            // colNickname
-            // 
-            this.colNickname.HeaderText = "Nickname";
-            this.colNickname.MinimumWidth = 6;
-            this.colNickname.Name = "colNickname";
-            this.colNickname.ReadOnly = true;
-            this.colNickname.Width = 125;
-            // 
-            // colName
-            // 
-            this.colName.HeaderText = "Nome";
-            this.colName.MinimumWidth = 6;
-            this.colName.Name = "colName";
-            this.colName.ReadOnly = true;
-            this.colName.Width = 140;
-            // 
-            // colTeam1
-            // 
-            this.colTeam1.HeaderText = "Equipa";
-            this.colTeam1.MinimumWidth = 6;
-            this.colTeam1.Name = "colTeam1";
-            this.colTeam1.ReadOnly = true;
-            this.colTeam1.Width = 110;
-            // 
-            // colAverage1
-            // 
-            this.colAverage1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.colAverage1.HeaderText = "Média";
-            this.colAverage1.MinimumWidth = 6;
-            this.colAverage1.Name = "colAverage1";
-            this.colAverage1.ReadOnly = true;
-            // 
-            // colTotalSt
-            // 
-            this.colTotalSt.HeaderText = "Total";
-            this.colTotalSt.MinimumWidth = 6;
-            this.colTotalSt.Name = "colTotalSt";
-            this.colTotalSt.ReadOnly = true;
-            this.colTotalSt.Width = 130;
-            // 
             // colNicknameS
             // 
             this.colNicknameS.HeaderText = "Nickname";
@@ -457,6 +421,42 @@
             this.colAverageS.Name = "colAverageS";
             this.colAverageS.ReadOnly = true;
             // 
+            // lblResultsCount
+            // 
+            this.lblResultsCount.AutoSize = true;
+            this.lblResultsCount.ForeColor = System.Drawing.Color.DimGray;
+            this.lblResultsCount.Location = new System.Drawing.Point(394, 12);
+            this.lblResultsCount.Name = "lblResultsCount";
+            this.lblResultsCount.Size = new System.Drawing.Size(89, 20);
+            this.lblResultsCount.TabIndex = 6;
+            this.lblResultsCount.Text = "0 resultados";
+            // 
+            // btnSearch
+            // 
+            this.btnSearch.Location = new System.Drawing.Point(293, 9);
+            this.btnSearch.Name = "btnSearch";
+            this.btnSearch.Size = new System.Drawing.Size(95, 27);
+            this.btnSearch.TabIndex = 4;
+            this.btnSearch.Text = "Pesquisar";
+            this.btnSearch.UseVisualStyleBackColor = true;
+            this.btnSearch.Click += new System.EventHandler(this.btnSearch_Click);
+            // 
+            // txtSearch
+            // 
+            this.txtSearch.Location = new System.Drawing.Point(87, 9);
+            this.txtSearch.Name = "txtSearch";
+            this.txtSearch.Size = new System.Drawing.Size(200, 27);
+            this.txtSearch.TabIndex = 5;
+            // 
+            // lblSearch
+            // 
+            this.lblSearch.AutoSize = true;
+            this.lblSearch.Location = new System.Drawing.Point(6, 12);
+            this.lblSearch.Name = "lblSearch";
+            this.lblSearch.Size = new System.Drawing.Size(75, 20);
+            this.lblSearch.TabIndex = 4;
+            this.lblSearch.Text = "Nickname";
+            // 
             // FormStatistics
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
@@ -474,7 +474,7 @@
             this.Name = "FormStatistics";
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "FormStatistics";
+            this.Text = "Estatísticas";
             this.Load += new System.EventHandler(this.FormStatistics_Load);
             this.tabMain.ResumeLayout(false);
             this.tpStandings.ResumeLayout(false);

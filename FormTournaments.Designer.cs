@@ -244,9 +244,9 @@
             this.lblGame.AutoSize = true;
             this.lblGame.Location = new System.Drawing.Point(14, 125);
             this.lblGame.Name = "lblGame";
-            this.lblGame.Size = new System.Drawing.Size(48, 20);
+            this.lblGame.Size = new System.Drawing.Size(44, 20);
             this.lblGame.TabIndex = 4;
-            this.lblGame.Text = "Game";
+            this.lblGame.Text = "Jogo:";
             // 
             // txtTournamentName
             // 
@@ -260,13 +260,18 @@
             this.lblTournamentName.AutoSize = true;
             this.lblTournamentName.Location = new System.Drawing.Point(14, 77);
             this.lblTournamentName.Name = "lblTournamentName";
-            this.lblTournamentName.Size = new System.Drawing.Size(50, 20);
+            this.lblTournamentName.Size = new System.Drawing.Size(53, 20);
             this.lblTournamentName.TabIndex = 2;
-            this.lblTournamentName.Text = "Nome";
+            this.lblTournamentName.Text = "Nome:";
             // 
             // nudTournamentId
             // 
             this.nudTournamentId.Location = new System.Drawing.Point(79, 31);
+            this.nudTournamentId.Maximum = new decimal(new int[] {
+            9999,
+            0,
+            0,
+            0});
             this.nudTournamentId.Name = "nudTournamentId";
             this.nudTournamentId.Size = new System.Drawing.Size(80, 27);
             this.nudTournamentId.TabIndex = 1;

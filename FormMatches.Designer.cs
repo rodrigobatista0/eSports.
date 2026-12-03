@@ -41,12 +41,6 @@
             this.cmbchampionship = new System.Windows.Forms.ComboBox();
             this.cmbTournament = new System.Windows.Forms.ComboBox();
             this.dgvMatches = new System.Windows.Forms.DataGridView();
-            this.colId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTeamA = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colResult = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTeamB = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colWinner = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.grpSchedule = new System.Windows.Forms.GroupBox();
             this.btnRemoveMatch = new System.Windows.Forms.Button();
             this.btnSchedule = new System.Windows.Forms.Button();
@@ -58,6 +52,12 @@
             this.btnSaveResult = new System.Windows.Forms.Button();
             this.nudScoreB = new System.Windows.Forms.NumericUpDown();
             this.nudScoreA = new System.Windows.Forms.NumericUpDown();
+            this.colId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTeamA = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colResult = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTeamB = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colWinner = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.dgvMatches)).BeginInit();
             this.grpSchedule.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudMatchId)).BeginInit();
@@ -98,9 +98,9 @@
             this.lblDate.AutoSize = true;
             this.lblDate.Location = new System.Drawing.Point(170, 30);
             this.lblDate.Name = "lblDate";
-            this.lblDate.Size = new System.Drawing.Size(52, 20);
+            this.lblDate.Size = new System.Drawing.Size(44, 20);
             this.lblDate.TabIndex = 3;
-            this.lblDate.Text = "Dados";
+            this.lblDate.Text = "Data:";
             // 
             // lblTeamA
             // 
@@ -154,10 +154,10 @@
             this.lblWarning.ForeColor = System.Drawing.Color.Firebrick;
             this.lblWarning.Location = new System.Drawing.Point(12, 406);
             this.lblWarning.Name = "lblWarning";
-            this.lblWarning.Size = new System.Drawing.Size(613, 20);
+            this.lblWarning.Size = new System.Drawing.Size(569, 20);
             this.lblWarning.TabIndex = 9;
-            this.lblWarning.Text = "Só aparecem equipamentos inscritos no torneio. A equipe A não pode ser igual à eq" +
-    "uipe B.";
+            this.lblWarning.Text = "Só aparecem equipas inscritas no torneio. A equipa A não pode ser igual à equipa " +
+    "B.";
             // 
             // cmbchampionship
             // 
@@ -204,48 +204,6 @@
             this.dgvMatches.TabIndex = 12;
             this.dgvMatches.SelectionChanged += new System.EventHandler(this.dgvMatches_SelectionChanged);
             // 
-            // colId
-            // 
-            this.colId.HeaderText = "Id";
-            this.colId.MinimumWidth = 6;
-            this.colId.Name = "colId";
-            this.colId.Width = 40;
-            // 
-            // colDate
-            // 
-            this.colDate.HeaderText = "Data";
-            this.colDate.MinimumWidth = 6;
-            this.colDate.Name = "colDate";
-            this.colDate.Width = 90;
-            // 
-            // colTeamA
-            // 
-            this.colTeamA.HeaderText = "EquipaA";
-            this.colTeamA.MinimumWidth = 6;
-            this.colTeamA.Name = "colTeamA";
-            this.colTeamA.Width = 150;
-            // 
-            // colResult
-            // 
-            this.colResult.HeaderText = "Resultado";
-            this.colResult.MinimumWidth = 6;
-            this.colResult.Name = "colResult";
-            this.colResult.Width = 80;
-            // 
-            // colTeamB
-            // 
-            this.colTeamB.HeaderText = "EquipaB";
-            this.colTeamB.MinimumWidth = 6;
-            this.colTeamB.Name = "colTeamB";
-            this.colTeamB.Width = 150;
-            // 
-            // colWinner
-            // 
-            this.colWinner.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
-            this.colWinner.HeaderText = "Vencedor";
-            this.colWinner.MinimumWidth = 6;
-            this.colWinner.Name = "colWinner";
-            // 
             // grpSchedule
             // 
             this.grpSchedule.Controls.Add(this.btnRemoveMatch);
@@ -281,12 +239,13 @@
             this.btnSchedule.Name = "btnSchedule";
             this.btnSchedule.Size = new System.Drawing.Size(110, 27);
             this.btnSchedule.TabIndex = 8;
-            this.btnSchedule.Text = "Agenda";
+            this.btnSchedule.Text = "Agendar";
             this.btnSchedule.UseVisualStyleBackColor = true;
             this.btnSchedule.Click += new System.EventHandler(this.btnSchedule_Click);
             // 
             // cmbTeamB
             // 
+            this.cmbTeamB.DisplayMember = "Nome";
             this.cmbTeamB.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbTeamB.FormattingEnabled = true;
             this.cmbTeamB.Location = new System.Drawing.Point(256, 62);
@@ -296,6 +255,7 @@
             // 
             // cmbTeamA
             // 
+            this.cmbTeamA.DisplayMember = "Nome";
             this.cmbTeamA.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbTeamA.FormattingEnabled = true;
             this.cmbTeamA.Location = new System.Drawing.Point(80, 62);
@@ -313,6 +273,11 @@
             // nudMatchId
             // 
             this.nudMatchId.Location = new System.Drawing.Point(80, 26);
+            this.nudMatchId.Maximum = new decimal(new int[] {
+            9999,
+            0,
+            0,
+            0});
             this.nudMatchId.Minimum = new decimal(new int[] {
             1,
             0,
@@ -340,7 +305,7 @@
             this.grpResult.Size = new System.Drawing.Size(426, 150);
             this.grpResult.TabIndex = 14;
             this.grpResult.TabStop = false;
-            this.grpResult.Text = "Registrar resultado";
+            this.grpResult.Text = "Registar resultado";
             // 
             // btnSaveResult
             // 
@@ -348,7 +313,7 @@
             this.btnSaveResult.Name = "btnSaveResult";
             this.btnSaveResult.Size = new System.Drawing.Size(150, 27);
             this.btnSaveResult.TabIndex = 11;
-            this.btnSaveResult.Text = "Salvar resultado";
+            this.btnSaveResult.Text = "Guardar resultado";
             this.btnSaveResult.UseVisualStyleBackColor = true;
             this.btnSaveResult.Click += new System.EventHandler(this.btnSaveResult_Click);
             // 
@@ -375,6 +340,54 @@
             this.nudScoreA.Name = "nudScoreA";
             this.nudScoreA.Size = new System.Drawing.Size(70, 27);
             this.nudScoreA.TabIndex = 9;
+            // 
+            // colId
+            // 
+            this.colId.HeaderText = "Id";
+            this.colId.MinimumWidth = 6;
+            this.colId.Name = "colId";
+            this.colId.ReadOnly = true;
+            this.colId.Width = 40;
+            // 
+            // colDate
+            // 
+            this.colDate.HeaderText = "Data";
+            this.colDate.MinimumWidth = 6;
+            this.colDate.Name = "colDate";
+            this.colDate.ReadOnly = true;
+            this.colDate.Width = 90;
+            // 
+            // colTeamA
+            // 
+            this.colTeamA.HeaderText = "Equipa A";
+            this.colTeamA.MinimumWidth = 6;
+            this.colTeamA.Name = "colTeamA";
+            this.colTeamA.ReadOnly = true;
+            this.colTeamA.Width = 150;
+            // 
+            // colResult
+            // 
+            this.colResult.HeaderText = "Resultado";
+            this.colResult.MinimumWidth = 6;
+            this.colResult.Name = "colResult";
+            this.colResult.ReadOnly = true;
+            this.colResult.Width = 80;
+            // 
+            // colTeamB
+            // 
+            this.colTeamB.HeaderText = "Equipa B";
+            this.colTeamB.MinimumWidth = 6;
+            this.colTeamB.Name = "colTeamB";
+            this.colTeamB.ReadOnly = true;
+            this.colTeamB.Width = 150;
+            // 
+            // colWinner
+            // 
+            this.colWinner.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.AllCells;
+            this.colWinner.HeaderText = "Vencedor";
+            this.colWinner.MinimumWidth = 6;
+            this.colWinner.Name = "colWinner";
+            this.colWinner.ReadOnly = true;
             // 
             // FormMatches
             // 

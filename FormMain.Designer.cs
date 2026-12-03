@@ -108,7 +108,7 @@
             this.menuMain.Location = new System.Drawing.Point(0, 0);
             this.menuMain.Name = "menuMain";
             this.menuMain.Padding = new System.Windows.Forms.Padding(5, 2, 0, 2);
-            this.menuMain.Size = new System.Drawing.Size(867, 30);
+            this.menuMain.Size = new System.Drawing.Size(867, 28);
             this.menuMain.TabIndex = 0;
             this.menuMain.Text = "menuStrip1";
             // 
@@ -201,7 +201,7 @@
             this.mnuMatches,
             this.mnuStatistics});
             this.mnuManage.Name = "mnuManage";
-            this.mnuManage.Size = new System.Drawing.Size(69, 26);
+            this.mnuManage.Size = new System.Drawing.Size(69, 24);
             this.mnuManage.Text = "Gestão";
             // 
             // mnuTeams
@@ -229,7 +229,7 @@
             // 
             this.mnuStatistics.Name = "mnuStatistics";
             this.mnuStatistics.Size = new System.Drawing.Size(228, 26);
-            this.mnuStatistics.Text = "Estastísticas";
+            this.mnuStatistics.Text = "Estatísticas";
             this.mnuStatistics.Click += new System.EventHandler(this.mnuStatistics_Click);
             // 
             // ajudaToolStripMenuItem
@@ -239,14 +239,14 @@
             this.toolStripSeparator4,
             this.mnuAbout});
             this.ajudaToolStripMenuItem.Name = "ajudaToolStripMenuItem";
-            this.ajudaToolStripMenuItem.Size = new System.Drawing.Size(62, 26);
+            this.ajudaToolStripMenuItem.Size = new System.Drawing.Size(62, 24);
             this.ajudaToolStripMenuItem.Text = "Ajuda";
             // 
             // mnuLogs
             // 
             this.mnuLogs.Name = "mnuLogs";
-            this.mnuLogs.Size = new System.Drawing.Size(199, 26);
-            this.mnuLogs.Text = "Resgistos / Logs";
+            this.mnuLogs.Size = new System.Drawing.Size(224, 26);
+            this.mnuLogs.Text = "Registos / Logs";
             this.mnuLogs.Click += new System.EventHandler(this.mnuLogs_Click);
             // 
             // toolStripSeparator4
@@ -369,6 +369,11 @@
             // 
             this.nudChampionshipId.Location = new System.Drawing.Point(40, 196);
             this.nudChampionshipId.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.nudChampionshipId.Maximum = new decimal(new int[] {
+            9999,
+            0,
+            0,
+            0});
             this.nudChampionshipId.Minimum = new decimal(new int[] {
             1,
             0,

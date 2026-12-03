@@ -200,6 +200,11 @@
             // 
             this.nudID.Location = new System.Drawing.Point(65, 49);
             this.nudID.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.nudID.Maximum = new decimal(new int[] {
+            9999,
+            0,
+            0,
+            0});
             this.nudID.Minimum = new decimal(new int[] {
             1,
             0,
@@ -520,6 +525,11 @@
             // 
             this.nudIdPlayer.Location = new System.Drawing.Point(111, 39);
             this.nudIdPlayer.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.nudIdPlayer.Maximum = new decimal(new int[] {
+            9999,
+            0,
+            0,
+            0});
             this.nudIdPlayer.Name = "nudIdPlayer";
             this.nudIdPlayer.Size = new System.Drawing.Size(120, 27);
             this.nudIdPlayer.TabIndex = 5;
@@ -603,7 +613,7 @@
             // 
             // colNameP
             // 
-            this.colNameP.HeaderText = "Name";
+            this.colNameP.HeaderText = "Nome";
             this.colNameP.MinimumWidth = 6;
             this.colNameP.Name = "colNameP";
             this.colNameP.ReadOnly = true;

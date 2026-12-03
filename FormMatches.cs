@@ -16,7 +16,7 @@ namespace eSports
     {
         private DataService m_service;
 
-        
+
         private bool m_loading = false;
 
         public FormMatches(DataService service)
@@ -33,7 +33,7 @@ namespace eSports
             ClearResultFields();
         }
 
-        
+
         private Torneio CurrentTournament()
         {
             return cmbTournament.SelectedItem as Torneio;
@@ -66,6 +66,13 @@ namespace eSports
             }
 
             UiHelper.SelectFirst(cmbTournament);
+
+            if (cmbTournament.Items.Count == 0)
+            {
+                LoadMatches();
+                LoadTeamCombos();
+                ClearResultFields();
+            }
         }
 
         private void LoadMatches()
@@ -93,7 +100,7 @@ namespace eSports
             m_loading = false;
         }
 
-        
+
         private void LoadTeamCombos()
         {
             cmbTeamA.Items.Clear();
@@ -112,7 +119,7 @@ namespace eSports
 
             UiHelper.SelectFirst(cmbTeamA);
 
-            
+
             if (cmbTeamB.Items.Count > 1)
             {
                 cmbTeamB.SelectedIndex = 1;
@@ -143,7 +150,7 @@ namespace eSports
             MessageBox.Show(message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
-        
+
 
         private void FormMatches_Load(object sender, EventArgs e)
         {
@@ -192,7 +199,7 @@ namespace eSports
             lblScoreTeamA.Text = nameA;
             lblScoreTeamB.Text = nameB;
 
-            
+
             UiHelper.SetNumber(nudScoreA, match.ResultadoA.GetValueOrDefault());
             UiHelper.SetNumber(nudScoreB, match.ResultadoB.GetValueOrDefault());
         }

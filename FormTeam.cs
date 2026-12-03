@@ -56,6 +56,13 @@ namespace eSports
             }
 
             UiHelper.SelectFirst(cmbTournament);
+
+            if (cmbTournament.Items.Count == 0)
+            {
+                LoadTeams();
+                LoadTeamCombo();
+                LoadPlayers();
+            }
         }
         private void LoadTeams()
         {

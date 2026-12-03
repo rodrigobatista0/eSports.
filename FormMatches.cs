@@ -16,7 +16,6 @@ namespace eSports
     {
         private DataService m_service;
 
-
         private bool m_loading = false;
 
         public FormMatches(DataService service)
@@ -33,6 +32,7 @@ namespace eSports
             ClearResultFields();
         }
 
+        #region Load
 
         private Torneio CurrentTournament()
         {
@@ -130,6 +130,10 @@ namespace eSports
             }
         }
 
+        #endregion
+
+        #region Clear fields
+
         private void ClearScheduleFields()
         {
             UiHelper.SetNumber(nudMatchId, m_service.NextMatchId(CurrentTournament()));
@@ -150,7 +154,9 @@ namespace eSports
             MessageBox.Show(message, "Erro", MessageBoxButtons.OK, MessageBoxIcon.Warning);
         }
 
+        #endregion
 
+        #region Choose championship / tournament / match
 
         private void FormMatches_Load(object sender, EventArgs e)
         {
@@ -203,6 +209,10 @@ namespace eSports
             UiHelper.SetNumber(nudScoreA, match.ResultadoA.GetValueOrDefault());
             UiHelper.SetNumber(nudScoreB, match.ResultadoB.GetValueOrDefault());
         }
+
+        #endregion
+
+        #region Buttons
 
         private void btnSchedule_Click(object sender, EventArgs e)
         {
@@ -271,5 +281,7 @@ namespace eSports
             LoadMatches();
             ClearResultFields();
         }
+
+        #endregion
     }
 }

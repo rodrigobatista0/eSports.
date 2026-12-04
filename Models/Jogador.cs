@@ -13,8 +13,6 @@ namespace eSports.Models
         public string Nome { get; set; } = "";
         public string Nickname { get; set; } = "";
         public int Idade { get; set; }
-        [XmlArray("Pontuacoes")]
-        [XmlArrayItem("Ponto")]
         public List<int> Pontuacoes { get; set; } = new List<int>();
     }
 }

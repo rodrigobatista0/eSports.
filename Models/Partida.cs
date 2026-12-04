@@ -12,7 +12,6 @@ namespace eSports.Models
         public DateTime Data { get; set; } = DateTime.Today;
         public int IdEquipaA { get; set; }
         public int IdEquipaB { get; set; }
-        // null = partida ainda por jogar
         public int? ResultadoA { get; set; }
         public int? ResultadoB { get; set; }
     }

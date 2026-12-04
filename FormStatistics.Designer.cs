@@ -35,6 +35,14 @@
             this.tpStandings = new System.Windows.Forms.TabPage();
             this.lblStandingsHint = new System.Windows.Forms.Label();
             this.dgvStandings = new System.Windows.Forms.DataGridView();
+            this.colPosition = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colTeam = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPlayed = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colWins = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colDraws = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colLosses = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPoints = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colAverage = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tpTop3 = new System.Windows.Forms.TabPage();
             this.dgvTop3 = new System.Windows.Forms.DataGridView();
             this.colPosSt = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -59,14 +67,6 @@
             this.btnSearch = new System.Windows.Forms.Button();
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.lblSearch = new System.Windows.Forms.Label();
-            this.colPosition = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTeam = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colPlayed = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colWins = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colDraws = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colLosses = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colPoints = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colAverage = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tabMain.SuspendLayout();
             this.tpStandings.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvStandings)).BeginInit();
@@ -81,9 +81,9 @@
             this.lblTournamentFilter.AutoSize = true;
             this.lblTournamentFilter.Location = new System.Drawing.Point(12, 11);
             this.lblTournamentFilter.Name = "lblTournamentFilter";
-            this.lblTournamentFilter.Size = new System.Drawing.Size(126, 20);
+            this.lblTournamentFilter.Size = new System.Drawing.Size(99, 15);
             this.lblTournamentFilter.TabIndex = 0;
-            this.lblTournamentFilter.Text = "\tFiltrar por torneio";
+            this.lblTournamentFilter.Text = "Filtrar por torneio";
             // 
             // cmbTournamentFilter
             // 
@@ -91,7 +91,7 @@
             this.cmbTournamentFilter.FormattingEnabled = true;
             this.cmbTournamentFilter.Location = new System.Drawing.Point(144, 8);
             this.cmbTournamentFilter.Name = "cmbTournamentFilter";
-            this.cmbTournamentFilter.Size = new System.Drawing.Size(220, 28);
+            this.cmbTournamentFilter.Size = new System.Drawing.Size(220, 23);
             this.cmbTournamentFilter.TabIndex = 1;
             this.cmbTournamentFilter.SelectedIndexChanged += new System.EventHandler(this.cmbTournamentFilter_SelectedIndexChanged);
             // 
@@ -120,10 +120,10 @@
             // 
             this.tpStandings.Controls.Add(this.lblStandingsHint);
             this.tpStandings.Controls.Add(this.dgvStandings);
-            this.tpStandings.Location = new System.Drawing.Point(4, 29);
+            this.tpStandings.Location = new System.Drawing.Point(4, 24);
             this.tpStandings.Name = "tpStandings";
             this.tpStandings.Padding = new System.Windows.Forms.Padding(3);
-            this.tpStandings.Size = new System.Drawing.Size(806, 296);
+            this.tpStandings.Size = new System.Drawing.Size(806, 301);
             this.tpStandings.TabIndex = 0;
             this.tpStandings.Text = "Classificação";
             this.tpStandings.UseVisualStyleBackColor = true;
@@ -134,7 +134,7 @@
             this.lblStandingsHint.ForeColor = System.Drawing.Color.DimGray;
             this.lblStandingsHint.Location = new System.Drawing.Point(6, 267);
             this.lblStandingsHint.Name = "lblStandingsHint";
-            this.lblStandingsHint.Size = new System.Drawing.Size(298, 20);
+            this.lblStandingsHint.Size = new System.Drawing.Size(234, 15);
             this.lblStandingsHint.TabIndex = 4;
             this.lblStandingsHint.Text = "Vitória = 3 pontos, empate = 1, derrota = 0.";
             // 
@@ -163,6 +163,70 @@
             this.dgvStandings.Size = new System.Drawing.Size(794, 258);
             this.dgvStandings.TabIndex = 0;
             // 
+            // colPosition
+            // 
+            this.colPosition.HeaderText = "Pos.";
+            this.colPosition.MinimumWidth = 6;
+            this.colPosition.Name = "colPosition";
+            this.colPosition.ReadOnly = true;
+            this.colPosition.Width = 50;
+            // 
+            // colTeam
+            // 
+            this.colTeam.HeaderText = "Equipa";
+            this.colTeam.MinimumWidth = 6;
+            this.colTeam.Name = "colTeam";
+            this.colTeam.ReadOnly = true;
+            this.colTeam.Width = 200;
+            // 
+            // colPlayed
+            // 
+            this.colPlayed.HeaderText = "Jogos";
+            this.colPlayed.MinimumWidth = 6;
+            this.colPlayed.Name = "colPlayed";
+            this.colPlayed.ReadOnly = true;
+            this.colPlayed.Width = 70;
+            // 
+            // colWins
+            // 
+            this.colWins.HeaderText = "Vitórias";
+            this.colWins.MinimumWidth = 6;
+            this.colWins.Name = "colWins";
+            this.colWins.ReadOnly = true;
+            this.colWins.Width = 80;
+            // 
+            // colDraws
+            // 
+            this.colDraws.HeaderText = "Empates";
+            this.colDraws.MinimumWidth = 6;
+            this.colDraws.Name = "colDraws";
+            this.colDraws.ReadOnly = true;
+            this.colDraws.Width = 80;
+            // 
+            // colLosses
+            // 
+            this.colLosses.HeaderText = "Derrotas";
+            this.colLosses.MinimumWidth = 6;
+            this.colLosses.Name = "colLosses";
+            this.colLosses.ReadOnly = true;
+            this.colLosses.Width = 80;
+            // 
+            // colPoints
+            // 
+            this.colPoints.HeaderText = "Pontos";
+            this.colPoints.MinimumWidth = 6;
+            this.colPoints.Name = "colPoints";
+            this.colPoints.ReadOnly = true;
+            this.colPoints.Width = 70;
+            // 
+            // colAverage
+            // 
+            this.colAverage.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colAverage.HeaderText = "Média rondas";
+            this.colAverage.MinimumWidth = 6;
+            this.colAverage.Name = "colAverage";
+            this.colAverage.ReadOnly = true;
+            // 
             // tpTop3
             // 
             this.tpTop3.Controls.Add(this.dgvTop3);
@@ -170,10 +234,10 @@
             this.tpTop3.Controls.Add(this.lblPlayersCountText);
             this.tpTop3.Controls.Add(this.lblOverallAverage);
             this.tpTop3.Controls.Add(this.lblOverallAverageText);
-            this.tpTop3.Location = new System.Drawing.Point(4, 29);
+            this.tpTop3.Location = new System.Drawing.Point(4, 24);
             this.tpTop3.Name = "tpTop3";
             this.tpTop3.Padding = new System.Windows.Forms.Padding(3);
-            this.tpTop3.Size = new System.Drawing.Size(806, 296);
+            this.tpTop3.Size = new System.Drawing.Size(806, 301);
             this.tpTop3.TabIndex = 1;
             this.tpTop3.Text = "Top 3 jogadores";
             this.tpTop3.UseVisualStyleBackColor = true;
@@ -256,7 +320,7 @@
             this.lblPlayersCount.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblPlayersCount.Location = new System.Drawing.Point(316, 269);
             this.lblPlayersCount.Name = "lblPlayersCount";
-            this.lblPlayersCount.Size = new System.Drawing.Size(18, 20);
+            this.lblPlayersCount.Size = new System.Drawing.Size(14, 15);
             this.lblPlayersCount.TabIndex = 9;
             this.lblPlayersCount.Text = "0";
             // 
@@ -266,7 +330,7 @@
             this.lblPlayersCountText.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblPlayersCountText.Location = new System.Drawing.Point(230, 269);
             this.lblPlayersCountText.Name = "lblPlayersCountText";
-            this.lblPlayersCountText.Size = new System.Drawing.Size(80, 20);
+            this.lblPlayersCountText.Size = new System.Drawing.Size(63, 15);
             this.lblPlayersCountText.TabIndex = 8;
             this.lblPlayersCountText.Text = "Jogadores:";
             // 
@@ -277,7 +341,7 @@
             this.lblOverallAverage.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblOverallAverage.Location = new System.Drawing.Point(206, 269);
             this.lblOverallAverage.Name = "lblOverallAverage";
-            this.lblOverallAverage.Size = new System.Drawing.Size(18, 20);
+            this.lblOverallAverage.Size = new System.Drawing.Size(14, 15);
             this.lblOverallAverage.TabIndex = 7;
             this.lblOverallAverage.Text = "0";
             // 
@@ -287,7 +351,7 @@
             this.lblOverallAverageText.ForeColor = System.Drawing.SystemColors.ControlText;
             this.lblOverallAverageText.Location = new System.Drawing.Point(6, 269);
             this.lblOverallAverageText.Name = "lblOverallAverageText";
-            this.lblOverallAverageText.Size = new System.Drawing.Size(194, 20);
+            this.lblOverallAverageText.Size = new System.Drawing.Size(153, 15);
             this.lblOverallAverageText.TabIndex = 6;
             this.lblOverallAverageText.Text = "Média geral de pontuações:";
             // 
@@ -298,10 +362,10 @@
             this.tpSearch.Controls.Add(this.btnSearch);
             this.tpSearch.Controls.Add(this.txtSearch);
             this.tpSearch.Controls.Add(this.lblSearch);
-            this.tpSearch.Location = new System.Drawing.Point(4, 29);
+            this.tpSearch.Location = new System.Drawing.Point(4, 24);
             this.tpSearch.Name = "tpSearch";
             this.tpSearch.Padding = new System.Windows.Forms.Padding(3);
-            this.tpSearch.Size = new System.Drawing.Size(806, 296);
+            this.tpSearch.Size = new System.Drawing.Size(806, 301);
             this.tpSearch.TabIndex = 2;
             this.tpSearch.Text = "Pesquisar nickname";
             this.tpSearch.UseVisualStyleBackColor = true;
@@ -383,7 +447,7 @@
             this.lblResultsCount.ForeColor = System.Drawing.Color.DimGray;
             this.lblResultsCount.Location = new System.Drawing.Point(394, 12);
             this.lblResultsCount.Name = "lblResultsCount";
-            this.lblResultsCount.Size = new System.Drawing.Size(89, 20);
+            this.lblResultsCount.Size = new System.Drawing.Size(70, 15);
             this.lblResultsCount.TabIndex = 6;
             this.lblResultsCount.Text = "0 resultados";
             // 
@@ -401,7 +465,7 @@
             // 
             this.txtSearch.Location = new System.Drawing.Point(87, 9);
             this.txtSearch.Name = "txtSearch";
-            this.txtSearch.Size = new System.Drawing.Size(200, 27);
+            this.txtSearch.Size = new System.Drawing.Size(200, 23);
             this.txtSearch.TabIndex = 5;
             // 
             // lblSearch
@@ -409,77 +473,13 @@
             this.lblSearch.AutoSize = true;
             this.lblSearch.Location = new System.Drawing.Point(6, 12);
             this.lblSearch.Name = "lblSearch";
-            this.lblSearch.Size = new System.Drawing.Size(75, 20);
+            this.lblSearch.Size = new System.Drawing.Size(61, 15);
             this.lblSearch.TabIndex = 4;
             this.lblSearch.Text = "Nickname";
             // 
-            // colPosition
-            // 
-            this.colPosition.HeaderText = "Pos.";
-            this.colPosition.MinimumWidth = 6;
-            this.colPosition.Name = "colPosition";
-            this.colPosition.ReadOnly = true;
-            this.colPosition.Width = 50;
-            // 
-            // colTeam
-            // 
-            this.colTeam.HeaderText = "Equipa";
-            this.colTeam.MinimumWidth = 6;
-            this.colTeam.Name = "colTeam";
-            this.colTeam.ReadOnly = true;
-            this.colTeam.Width = 200;
-            // 
-            // colPlayed
-            // 
-            this.colPlayed.HeaderText = "Jogos";
-            this.colPlayed.MinimumWidth = 6;
-            this.colPlayed.Name = "colPlayed";
-            this.colPlayed.ReadOnly = true;
-            this.colPlayed.Width = 70;
-            // 
-            // colWins
-            // 
-            this.colWins.HeaderText = "Vitórias";
-            this.colWins.MinimumWidth = 6;
-            this.colWins.Name = "colWins";
-            this.colWins.ReadOnly = true;
-            this.colWins.Width = 80;
-            // 
-            // colDraws
-            // 
-            this.colDraws.HeaderText = "Empates";
-            this.colDraws.MinimumWidth = 6;
-            this.colDraws.Name = "colDraws";
-            this.colDraws.ReadOnly = true;
-            this.colDraws.Width = 80;
-            // 
-            // colLosses
-            // 
-            this.colLosses.HeaderText = "Derrotas";
-            this.colLosses.MinimumWidth = 6;
-            this.colLosses.Name = "colLosses";
-            this.colLosses.ReadOnly = true;
-            this.colLosses.Width = 80;
-            // 
-            // colPoints
-            // 
-            this.colPoints.HeaderText = "Pontos";
-            this.colPoints.MinimumWidth = 6;
-            this.colPoints.Name = "colPoints";
-            this.colPoints.ReadOnly = true;
-            this.colPoints.Width = 70;
-            // 
-            // colAverage
-            // 
-            this.colAverage.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
-            this.colAverage.HeaderText = "Média rondas";
-            this.colAverage.MinimumWidth = 6;
-            this.colAverage.Name = "colAverage";
-            this.colAverage.ReadOnly = true;
-            // 
             // FormStatistics
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(842, 383);
             this.Controls.Add(this.tabMain);

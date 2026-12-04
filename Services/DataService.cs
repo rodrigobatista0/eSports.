@@ -82,16 +82,16 @@ namespace eSports.Services
             m_log.Write("Importar JSON", path);
         }
 
-        // Junta as partidas de um ficheiro de resultados (resultados.json) aos torneios que ja estao carregados
         public int ImportResults(string path)
         {
             List<KeyValuePair<int, Partida>> results = JsonService.LoadResults(path);
-            List<KeyValuePair<Torneio, Partida>> added = new List<KeyValuePair<Torneio, Partida>>();
-            List<KeyValuePair<Torneio, Partida>> replaced = new List<KeyValuePair<Torneio, Partida>>();
             List<Torneio> tournaments = AllTournaments();
 
             if (tournaments.Count == 0)
                 throw new InvalidOperationException("Importe primeiro os campeonatos (XML ou JSON) antes de importar os resultados.");
+
+            var backup = tournaments.ToDictionary(t => t, t => t.Partidas.ToList());
+            List<Partida> added = new List<Partida>();
 
             try
             {
@@ -99,29 +99,22 @@ namespace eSports.Services
                 {
                     Torneio tournament = FindTournament(tournaments, result.Key);
                     Partida match = result.Value;
-                    Partida old = tournament.Partidas.Find(p => p.Id == match.Id);
 
-                    // se a partida ja existe, a do ficheiro substitui-a
-                    if (old != null)
-                    {
-                        tournament.Partidas.Remove(old);
-                        replaced.Add(new KeyValuePair<Torneio, Partida>(tournament, old));
-                    }
+                    if (tournament.Partidas.Any(p => p.Id == match.Id && added.Contains(p)))
+                        throw new InvalidDataException("A partida " + match.Id + " está repetida no ficheiro.");
 
+                    // se a partida ja existia, a do ficheiro substitui-a
+                    tournament.Partidas.RemoveAll(p => p.Id == match.Id);
                     tournament.Partidas.Add(match);
-                    added.Add(new KeyValuePair<Torneio, Partida>(tournament, match));
+                    added.Add(match);
                 }
 
                 Validations.CheckData(m_data);
             }
             catch (Exception)
             {
-                // volta ao estado de antes, a aplicacao nao fica com dados a meio
-                foreach (KeyValuePair<Torneio, Partida> pair in added)
-                    pair.Key.Partidas.Remove(pair.Value);
-
-                foreach (KeyValuePair<Torneio, Partida> pair in replaced)
-                    pair.Key.Partidas.Add(pair.Value);
+                foreach (var pair in backup)
+                    pair.Key.Partidas = pair.Value;
 
                 throw;
             }
@@ -182,6 +175,12 @@ namespace eSports.Services
         private void Replace(Dados data)
         {
             Validations.CheckData(data);
+
+            if(data.Campeonatos.Count == 0)
+            {
+                throw new InvalidDataException("O ficheiro não tem campeonatos");
+            }
+
             m_data = data;
         }
 
